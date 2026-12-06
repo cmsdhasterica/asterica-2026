@@ -1,41 +1,26 @@
 # ASTERICA 2026 website
 
-Open `index.html` in your browser to view the site. The 45 PreFest tiles each open a dedicated event details page. The pages share one design template, and each event has its own address, such as `prefest-event.html?event=PreFest1`.
+Open index.html in a browser to view the local website. The pre-fest programme contains 54 events, grouped by date or submission window. Selecting an event opens its own detail view with the date, fee, event rules, and coordinator contacts.
 
-## Current details
+## Website details
 
 - Fest: ASTERICA 2026 — The Carnival
 - College: College of Medicine and Sagore Dutta Hospital, Kolkata
-- Dates: 20–22 December 2026
-- Contact: cmsdh.asterica@gmail.com
+- Main fest dates: 20–22 December 2026
+- Contact: cmsdh.asterica2026@gmail.com
 - Official college website: https://comsdh.org.in/
 
-## Add details for a PreFest event later
+## Where pre-fest information lives
 
-1. Open `prefest-event.html` in a text editor.
-2. Find `const eventDetails = {};` near the bottom.
-3. Add an entry for the matching tile inside the braces. For example:
+The event information is in prefest-events.js. Each event has a unique ID and includes its name, category, date or entry window, fee, coordinators, phone numbers, rules, and any supplied event poster. The home page reads this list to build date-wise event cards. Each card opens prefest-event.html?event=event-id, which displays the matching details.
 
-```js
-const eventDetails = {
-  PreFest1: {
-    title: "Quiz Carnival",
-    summary: "A lively team quiz for students across campus.",
-    date: "December 12, 2026 · 2:00 PM",
-    venue: "College auditorium",
-    registration: "Registration opens soon",
-    note: "Teams of three. Full rules will be announced shortly.",
-    registrationUrl: "https://example.com/registration"
-  }
-};
-```
+When event information changes, update prefest-events.js in both the project folder and publish-work folder. Keep the two copies identical. The publish-work folder contains the matching files prepared for a future website update; nothing is published automatically when you edit them.
 
-Replace the example details with the confirmed information. To update another tile, add another entry separated by a comma, using its exact key such as `PreFest2`. Leave out `registrationUrl` until you have a real registration link. Each tile already opens the matching details page.
+## Main website files
 
-## Website files
-
-- `index.html` contains the home page, pre-fest listing, main events, and navigation.
-- `prefest-event.html` is the reusable event details page. Its `eventDetails` object is where each event's information is added.
-- Keep the ASTERICA and college logos and the 3D poster in the `assets` folder. The main hero uses `ASTERICA-2026-3D-poster.png`.
+- index.html: home page, main events, and date-wise pre-fest listing.
+- prefest-events.js: editable list of all pre-fest event information.
+- prefest-event.html: reusable detail page opened by each event card.
+- assets: fest logos, posters, and other image files.
 
 The site is static and can be hosted on GitHub Pages, Netlify, or another static hosting service. It uses Google Fonts when online and falls back to installed fonts when offline.
